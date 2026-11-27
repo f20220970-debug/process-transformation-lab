@@ -1,0 +1,6 @@
+channel,cases,mean_cycle_days,mean_committed_days,breached,breach_rate_pct,mean_days_late_when_breached,mean_steps
+Internet,1146,57.9,64.7,323,28.18,30.3,6.0
+Desk,107,68.8,64.2,41,38.32,35.5,6.01
+Post,52,59.4,61.3,17,32.69,15.6,5.81
+e-mail,21,76.2,62.0,8,38.1,70.5,6.1
+Intern,1,22.6,56.0,0,0.0,,6.0

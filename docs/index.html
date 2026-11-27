@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Process Transformation Review</title>
+<style>
+:root {
+  --bg:#fbfaf8;--panel:#fff;--ink:#1a1a1a;--muted:#6b6b6b;--line:#e6e3de;
+  --accent:#1f6f54;--warn:#b4531f;--rule:#d8d4cd;--cool:#3d6b94;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15161a;--panel:#1d1f24;--ink:#eceae6;--muted:#9c9a95;--line:#2d3038;
+  --accent:#53b78f;--warn:#e08a4e;--rule:#343842;--cool:#6fa3cf;}}
+:root[data-theme="dark"]{--bg:#15161a;--panel:#1d1f24;--ink:#eceae6;--muted:#9c9a95;
+  --line:#2d3038;--accent:#53b78f;--warn:#e08a4e;--rule:#343842;--cool:#6fa3cf;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Inter,system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:48px 16px 80px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;margin:0 0 8px;letter-spacing:-.02em}
+h2{font-size:1.15rem;margin:44px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 6px}
+.lede{color:var(--muted);max-width:64ch;margin:0 0 26px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:18px 20px;margin:14px 0;overflow-x:auto}
+.flag{border-left:3px solid var(--warn)}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:24px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .n{font-size:1.5rem;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:.82rem;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n{text-align:right}
+th{color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+tbody tr:last-child td{border-bottom:none}
+tr.hi td{color:var(--warn);font-weight:600}
+tr.muted td{color:var(--muted)}
+.note{font-size:.86rem;color:var(--muted);max-width:66ch}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.seg{display:block;height:100%}
+.seg-a{background:var(--cool)} .seg-b{background:var(--warn)} .seg-c{background:var(--rule)}
+.legend{margin-top:10px;font-size:.86rem;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;
+  vertical-align:-1px}
+a{color:var(--accent)}
+</style></head><body><div class="wrap">
+
+<h1>Front-to-Back Process Review</h1>
+<p class="sub">1,434 cases · 8,577 events · 27 activities · 10 work groups</p>
+<p class="lede">A process-mining review of a real case-handling workflow — variants,
+rework, handoffs, queue time, service levels and automation screening. The
+headline is that almost none of it matters as much as it looks like it does.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="n">59.1d</div><div class="l">mean cycle time</div></div>
+  <div class="kpi"><div class="n">9%</div><div class="l">of it inside the logged workflow</div></div>
+  <div class="kpi"><div class="n">29.3%</div><div class="l">of cases miss the committed date</div></div>
+  <div class="kpi"><div class="n">3.79</div><div class="l">handoffs per case</div></div>
+  <div class="kpi"><div class="n">50%</div><div class="l">on the single commonest path</div></div>
+</div>
+
+<h2>Where the 59 days actually go</h2>
+<div class="panel flag">
+  <div class="stack"><span class='seg seg-a' style='width:38.3%' title='Intake 38.3%'></span><span class='seg seg-b' style='width:9.4%' title='Worked 9.4%'></span><span class='seg seg-c' style='width:52.3%' title='Closure 52.3%'></span></div>
+  <div class="legend"><span class='key'><i class='seg-a'></i>Intake <strong>38%</strong></span> <span class='key'><i class='seg-b'></i>Worked <strong>9%</strong></span> <span class='key'><i class='seg-c'></i>Closure <strong>52%</strong></span></div>
+</div>
+<p class="note">Everything a conventional process review produces — variant maps,
+handoff diagrams, queue times, rework counts — describes the middle band. Remove
+<em>every</em> queue, handoff delay and rework loop in the logged workflow and mean
+cycle time falls from <strong>59.1 to 53.6 days</strong>.
+The other 91% of the clock is not instrumented at all.</p>
+
+<div class="panel">
+<table><thead><tr><th>Scope</th><th>Cases</th><th>Cycle (d)</th><th>Intake</th><th>Worked</th><th>Closure</th><th>% worked</th></tr></thead><tbody><tr class='hi'><td>all channels</td><td class='n'>1,327</td><td class='n'>59.1</td><td class='n'>22.6</td><td class='n'>5.5</td><td class='n'>30.9</td><td class='n'>9.4%</td></tr><tr><td>Internet</td><td class='n'>1,146</td><td class='n'>57.9</td><td class='n'>22</td><td class='n'>5.3</td><td class='n'>30.5</td><td class='n'>9.2%</td></tr><tr><td>Desk</td><td class='n'>107</td><td class='n'>68.8</td><td class='n'>25.7</td><td class='n'>5.9</td><td class='n'>37.1</td><td class='n'>8.6%</td></tr><tr><td>Post</td><td class='n'>52</td><td class='n'>59.4</td><td class='n'>26.3</td><td class='n'>7.7</td><td class='n'>25.4</td><td class='n'>12.9%</td></tr><tr><td>e-mail</td><td class='n'>21</td><td class='n'>76.2</td><td class='n'>32.2</td><td class='n'>10.8</td><td class='n'>33.2</td><td class='n'>14.1%</td></tr><tr><td>Intern</td><td class='n'>1</td><td class='n'>22.6</td><td class='n'>13.4</td><td class='n'>1</td><td class='n'>8.3</td><td class='n'>4.3%</td></tr></tbody></table>
+</div>
+<p class="note">The pattern holds in every channel. It is structural, not a quirk of one route.</p>
+
+<h2>How this nearly went wrong</h2>
+<p class="note">The bottleneck analysis came out clean: one transition accounts for
+<strong>2,422 days of waiting</strong> across 791
+occurrences — about <strong>31% of all queue time</strong>. The obvious thing to fix.
+Then the arithmetic refused to close: the gaps between logged steps total roughly
+5.4 days per case against a 59-day cycle. The bottleneck is real, and it is 31% of a
+window worth 9% of the total — about <strong>1.8 days of the 59</strong>.
+A programme that opened with it would have reported a real improvement and moved the
+number almost not at all.</p>
+<div class="panel">
+<table><thead><tr><th>From</th><th>To</th><th>Count</th><th>Mean (d)</th><th>Total days</th></tr></thead><tbody><tr class='hi'><td>T05 Print and send confirmation of receipt</td><td>T06 Determine necessity of stop advice</td><td class='n'>791</td><td class='n'>3.1</td><td class='n'>2,422</td></tr><tr><td>Confirmation of receipt</td><td>T02 Check confirmation of receipt</td><td class='n'>1,079</td><td class='n'>0.8</td><td class='n'>901</td></tr><tr><td>T04 Determine confirmation of receipt</td><td>T05 Print and send confirmation of receipt</td><td class='n'>1,177</td><td class='n'>0.6</td><td class='n'>758</td></tr><tr><td>T10 Determine necessity to stop indication</td><td>T02 Check confirmation of receipt</td><td class='n'>155</td><td class='n'>3.1</td><td class='n'>475</td></tr><tr><td>T06 Determine necessity of stop advice</td><td>T10 Determine necessity to stop indication</td><td class='n'>1,165</td><td class='n'>0.4</td><td class='n'>440</td></tr><tr><td>T02 Check confirmation of receipt</td><td>T04 Determine confirmation of receipt</td><td class='n'>1,119</td><td class='n'>0.3</td><td class='n'>339</td></tr><tr><td>Confirmation of receipt</td><td>T06 Determine necessity of stop advice</td><td class='n'>239</td><td class='n'>1.1</td><td class='n'>258</td></tr><tr><td>T10 Determine necessity to stop indication</td><td>T05 Print and send confirmation of receipt</td><td class='n'>102</td><td class='n'>2.5</td><td class='n'>255</td></tr></tbody></table>
+</div>
+
+<h2>Service levels</h2>
+<div class="panel">
+<table><thead><tr><th>Channel</th><th>Cases</th><th>Mean cycle (d)</th><th>Breach rate</th><th>Mean days late</th></tr></thead><tbody><tr><td>Internet</td><td class='n'>1,146</td><td class='n'>57.9</td><td class='n'>28.2%</td><td class='n'>30.3</td></tr><tr class='hi'><td>Desk</td><td class='n'>107</td><td class='n'>68.8</td><td class='n'>38.3%</td><td class='n'>35.5</td></tr><tr><td>Post</td><td class='n'>52</td><td class='n'>59.4</td><td class='n'>32.7%</td><td class='n'>15.6</td></tr><tr class='hi'><td>e-mail</td><td class='n'>21</td><td class='n'>76.2</td><td class='n'>38.1%</td><td class='n'>70.5</td></tr><tr><td>Intern</td><td class='n'>1</td><td class='n'>22.6</td><td class='n'>0.0%</td><td class='n'>0</td></tr></tbody></table>
+</div>
+<p class="note">The highest-volume channel performs best. e-mail is worst on both counts —
+small volume, but when it breaches it breaches by more than two months.</p>
+
+<div class="panel">
+<table><thead><tr><th>Steps in case</th><th>Cases</th><th>Mean cycle (d)</th><th>Breach rate</th></tr></thead><tbody><tr><td>a. 1-4 steps</td><td class='n'>119</td><td class='n'>36.2</td><td class='n'>15.1%</td></tr><tr><td>b. 5-6 steps</td><td class='n'>1,068</td><td class='n'>60</td><td class='n'>29.4%</td></tr><tr class='hi'><td>c. 7-9 steps</td><td class='n'>48</td><td class='n'>92.1</td><td class='n'>56.2%</td></tr><tr><td>d. 10+ steps</td><td class='n'>92</td><td class='n'>60.5</td><td class='n'>32.6%</td></tr></tbody></table>
+</div>
+<p class="note">Cases with 7–9 steps breach at <strong>56.3%</strong> against 15.1% for 1–4.
+Usable, because step count is visible on day three while cycle time is only knowable at the
+end. Not monotone — 10+ step cases breach less than 7–9 — so it is a flag worth testing,
+not a scoring model.</p>
+
+<h2>Rework and handoffs</h2>
+<div class="panel">
+<table><thead><tr><th>Activity</th><th>Cases</th><th>With repeat</th><th>% repeating</th><th>Worst</th><th>Wasted</th></tr></thead><tbody><tr><td>T06 Determine necessity of stop advice</td><td class='n'>1,309</td><td class='n'>59</td><td class='n'>4.5%</td><td class='n'>10</td><td class='n'>107</td></tr><tr><td>T02 Check confirmation of receipt</td><td class='n'>1,316</td><td class='n'>35</td><td class='n'>2.7%</td><td class='n'>6</td><td class='n'>52</td></tr><tr class='hi'><td>T03 Adjust confirmation of receipt</td><td class='n'>37</td><td class='n'>11</td><td class='n'>29.7%</td><td class='n'>5</td><td class='n'>18</td></tr><tr><td>T07-2 Draft intern advice aspect 2</td><td class='n'>15</td><td class='n'>8</td><td class='n'>53.3%</td><td class='n'>6</td><td class='n'>17</td></tr><tr><td>T07-1 Draft intern advice aspect 1</td><td class='n'>29</td><td class='n'>8</td><td class='n'>27.6%</td><td class='n'>9</td><td class='n'>16</td></tr><tr><td>T07-5 Draft intern advice aspect 5</td><td class='n'>16</td><td class='n'>5</td><td class='n'>31.2%</td><td class='n'>6</td><td class='n'>11</td></tr><tr><td>T17 Check report Y to stop indication</td><td class='n'>20</td><td class='n'>2</td><td class='n'>10.0%</td><td class='n'>5</td><td class='n'>6</td></tr><tr class='hi'><td>T18 Adjust report Y to stop indicition</td><td class='n'>2</td><td class='n'>2</td><td class='n'>100.0%</td><td class='n'>4</td><td class='n'>4</td></tr></tbody></table>
+</div>
+<p class="note">Highlighted rows are the process's own explicit correction steps. One of
+them repeats within a case up to five times — a correction that itself needs correcting.</p>
+
+<div class="panel">
+<table><thead><tr><th>From</th><th>To</th><th>Handoffs</th><th>Mean wait (h)</th><th>Max wait (h)</th></tr></thead><tbody><tr><td>Group 3</td><td>Group 2</td><td class='n'>992</td><td class='n'>11.6</td><td class='n'>314.5</td></tr><tr><td>Group 4</td><td>Group 3</td><td class='n'>857</td><td class='n'>1</td><td class='n'>138.9</td></tr><tr class='hi'><td>Group 2</td><td>Group 1</td><td class='n'>800</td><td class='n'>73.7</td><td class='n'>6,455.3</td></tr><tr><td>EMPTY</td><td>Group 4</td><td class='n'>712</td><td class='n'>0.7</td><td class='n'>166.6</td></tr><tr><td>EMPTY</td><td>Group 1</td><td class='n'>429</td><td class='n'>19.1</td><td class='n'>2,397.4</td></tr><tr><td>Group 1</td><td>Group 4</td><td class='n'>336</td><td class='n'>11.9</td><td class='n'>917.7</td></tr><tr><td>Group 1</td><td>EMPTY</td><td class='n'>321</td><td class='n'>112.6</td><td class='n'>2,663.4</td></tr><tr><td>EMPTY</td><td>Group 3</td><td class='n'>171</td><td class='n'>19.1</td><td class='n'>172.5</td></tr></tbody></table>
+</div>
+<p class="note">The slowest handoff averages 73.7 hours, with a worst case of
+<strong>6,455 hours — 269 days</strong> on a single handoff. "EMPTY" is the log's own value
+where no group was recorded; kept rather than dropped.</p>
+
+<h2>Automation screening</h2>
+<div class="panel">
+<table><thead><tr><th>Activity</th><th>Executions</th><th>People</th><th>Mean hours</th><th>CoV</th><th>Score</th></tr></thead><tbody><tr><td>T05 Print and send confirmation of receipt</td><td class='n'>1,300</td><td class='n'>33</td><td class='n'>19.1</td><td class='n'>2.7</td><td class='n'>353</td></tr><tr><td>T04 Determine confirmation of receipt</td><td class='n'>1,307</td><td class='n'>37</td><td class='n'>10.2</td><td class='n'>4.9</td><td class='n'>222</td></tr><tr><td>T02 Check confirmation of receipt</td><td class='n'>1,368</td><td class='n'>40</td><td class='n'>27.9</td><td class='n'>5.3</td><td class='n'>217</td></tr><tr><td>T06 Determine necessity of stop advice</td><td class='n'>1,416</td><td class='n'>34</td><td class='n'>51.8</td><td class='n'>5.5</td><td class='n'>217</td></tr><tr><td>T10 Determine necessity to stop indication</td><td class='n'>1,283</td><td class='n'>34</td><td class='n'>11.3</td><td class='n'>6.2</td><td class='n'>179</td></tr><tr><td>T03 Adjust confirmation of receipt</td><td class='n'>55</td><td class='n'>17</td><td class='n'>129.7</td><td class='n'>2.5</td><td class='n'>16</td></tr></tbody></table>
+</div>
+<p class="note">Frequent, consistent and quick steps score highest — a ranking, not a
+decision. The top candidate is executed 1,300 times by 33 people, and is also the source of
+the biggest queue in the process.</p>
+
+<h2>What was excluded</h2>
+<div class="panel">
+<table><thead><tr><th>Check</th><th class='n'>Cases</th><th>Treatment</th></tr></thead><tbody>
+<tr><td>Still open at extract</td><td class='n'>105</td><td>no end date, so no cycle time</td></tr>
+<tr><td>End date before start date</td><td class='n'>2</td><td>impossible; excluded, not clamped to zero</td></tr>
+<tr><td>Committed date differs from deadline</td><td class='n'>37</td><td>two fields disagree; SLA uses the committed date</td></tr>
+<tr><td>Usable for cycle time</td><td class='n'>1,327</td><td>the denominator behind every timing figure</td></tr>
+</tbody></table>
+</div>
+
+<p class="note" style="margin-top:40px">
+Real-life event log, publicly released for research. A public-sector case-handling
+process, not a banking one — the domain differs, the method does not. No cost or
+headcount data, so benefits are stated in days rather than money. ·
+<a href="https://github.com/f20220970-debug/process-transformation-lab">SQL, workbook and memo on GitHub</a>
+</p>
+</div></body></html>

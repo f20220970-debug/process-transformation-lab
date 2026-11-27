@@ -1,0 +1,16 @@
+from_activity,to_activity,transitions,mean_wait_days,max_wait_days,total_days_waiting
+T05 Print and send confirmation of receipt,T06 Determine necessity of stop advice,791,3.06,269.0,2422.0
+Confirmation of receipt,T02 Check confirmation of receipt,1079,0.84,72.0,901.0
+T04 Determine confirmation of receipt,T05 Print and send confirmation of receipt,1177,0.64,22.1,758.0
+T10 Determine necessity to stop indication,T02 Check confirmation of receipt,155,3.06,71.2,475.0
+T06 Determine necessity of stop advice,T10 Determine necessity to stop indication,1165,0.38,41.9,440.0
+T02 Check confirmation of receipt,T04 Determine confirmation of receipt,1119,0.3,34.1,339.0
+Confirmation of receipt,T06 Determine necessity of stop advice,239,1.08,156.9,258.0
+T10 Determine necessity to stop indication,T05 Print and send confirmation of receipt,102,2.5,18.0,255.0
+T02 Check confirmation of receipt,T03 Adjust confirmation of receipt,43,4.96,43.3,213.0
+T10 Determine necessity to stop indication,T04 Determine confirmation of receipt,141,1.47,27.9,208.0
+T05 Print and send confirmation of receipt,T10 Determine necessity to stop indication,86,1.89,27.3,162.0
+T04 Determine confirmation of receipt,T06 Determine necessity of stop advice,103,1.52,11.0,156.0
+T02 Check confirmation of receipt,T06 Determine necessity of stop advice,178,0.85,99.9,150.0
+T10 Determine necessity to stop indication,T11 Create document X request unlicensed,34,4.12,89.9,140.0
+T06 Determine necessity of stop advice,T02 Check confirmation of receipt,75,1.58,111.0,118.0

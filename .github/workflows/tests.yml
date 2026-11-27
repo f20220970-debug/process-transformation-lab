@@ -1,0 +1,41 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Fetch the event log
+        run: python src/get_data.py
+      - name: Load into SQLite
+        run: python src/load_log.py
+      - name: Run every analysis
+        run: python src/run_sql.py
+      - name: Tests
+        run: python -m pytest tests
+      - name: Rebuild the workbook and results page
+        run: |
+          python src/build_workbook.py
+          python src/build_docs.py
+      - name: Check the headline still holds
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          d = pd.read_csv("results/09_cycle_time_decomposition.csv")
+          allc = d.iloc[0]
+          assert allc["scope"] == "all channels"
+          assert allc["mean_worked_days"] < allc["mean_intake_days"]
+          assert allc["mean_worked_days"] < allc["mean_closure_days"]
+          print(f"cycle {allc['mean_cycle_days']}d | worked window "
+                f"{allc['pct_worked']}% -- the memo's premise holds")
+          PY

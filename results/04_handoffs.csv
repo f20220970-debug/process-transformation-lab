@@ -1,0 +1,16 @@
+from_group,to_group,handoffs,pct_of_all_handoffs,mean_wait_hours,max_wait_hours
+Group 3,Group 2,992,18.24,11.6,314.5
+Group 4,Group 3,857,15.75,1.0,138.9
+Group 2,Group 1,800,14.71,73.7,6455.3
+EMPTY,Group 4,712,13.09,0.7,166.6
+EMPTY,Group 1,429,7.89,19.1,2397.4
+Group 1,Group 4,336,6.18,11.9,917.7
+Group 1,EMPTY,321,5.9,112.6,2663.4
+EMPTY,Group 3,171,3.14,19.1,172.5
+Group 4,Group 1,147,2.7,17.5,1040.2
+EMPTY,Group 2,127,2.33,30.9,307.3
+Group 1,Group 3,116,2.13,10.0,140.8
+Group 1,Group 2,105,1.93,53.8,431.9
+Group 3,Group 1,85,1.56,30.5,1657.7
+Group 3,EMPTY,68,1.25,102.9,382.3
+Group 4,EMPTY,39,0.72,30.1,212.7

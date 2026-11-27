@@ -1,0 +1,5 @@
+step_band,cases,pct_of_cases,mean_cycle_days,breach_rate_pct
+a. 1-4 steps,119,8.97,36.2,15.13
+b. 5-6 steps,1068,80.48,60.0,29.4
+c. 7-9 steps,48,3.62,92.1,56.25
+d. 10+ steps,92,6.93,60.5,32.61
